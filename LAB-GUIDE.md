@@ -8,11 +8,11 @@
 
 ## Before you start
 
-- [ ] [aws-landing-zone](https://github.com/jasonroland-tech/aws-landing-zone) and [aws-app-platform](https://github.com/jasonroland-tech/aws-app-platform) finished (the platform can be destroyed; you'll bring it back in Lab 2).
+- [ ] [aws-landing-zone](https://github.com/jasonroland-tech/aws-landing-zone) and [aws-app-platform](https://github.com/jasonroland-tech/aws-app-platform) finished (the platform can be destroyed; you'll bring it back in Part 2).
 - [ ] `aws sso login --profile lakeview-dev && export AWS_PROFILE=lakeview-dev`
 - [ ] Python 3.12 (`python3 --version`). Docker Desktop is optional; GitHub builds the image either way.
 
-## Lab 1: The app and the trust (35 min)
+## Part 1: The app and the trust (35 min)
 
 **1. Run the tests locally.**
 ```bash
@@ -41,7 +41,7 @@ terraform apply
 
 📸 IAM > Roles > `github-deploy-patient-portal` > **Trust relationships**. This is the screenshot interviewers care about.
 
-## Lab 2: Pull request to production (40 min)
+## Part 2: Pull request to production (40 min)
 
 **3. Bring the platform back with the database.** In `aws-app-platform/envs/dev`:
 ```bash
@@ -74,7 +74,7 @@ Open `APP_URL/` (the version is your commit SHA) and `APP_URL/db` (`"database": 
 
 **7. Find the receipt.** CloudTrail > Event history > **AssumeRoleWithWebIdentity**. The event shows the GitHub repo and environment that asked for credentials. 📸
 
-## Lab 3: Break it on purpose (35 min)
+## Part 3: Break it on purpose (35 min)
 
 **8. Ship a bad release.** In `app/Dockerfile`, change `0.0.0.0:8080` to `0.0.0.0:9090`, merge to main, approve.
 The new tasks never pass health checks. ECS's **deployment circuit breaker** stops the rollout and **rolls back** to the last good version. The site stays up the whole time (run the curl loop from the platform lab to watch). The smoke test fails the job, because the live version isn't the new commit. 📸 the ECS service Events tab showing the rollback, and the red deploy job.
