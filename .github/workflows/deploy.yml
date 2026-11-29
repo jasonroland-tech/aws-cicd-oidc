@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: dev # requires your approval; also the value the AWS trust policy checks
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Get short lived AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
