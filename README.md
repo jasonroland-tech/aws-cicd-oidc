@@ -17,6 +17,7 @@ Every pull request to Lakeview's patient portal is tested, built and scanned wit
 | Safe releases | Circuit breaker rollback tested with a deliberately broken release |
 | Containers | Non root image on port 8080, immutable tags, scan on push |
 | Secure app code | DB password from Secrets Manager at runtime; errors never leak connection details |
+| Infrastructure pipeline | Terraform for the app platform runs from pull requests: a read only role posts the plan, an approved job applies with a scoped role, and dev tears itself down nightly ([`terraform-pipeline.yml`](https://github.com/jasonroland-tech/aws-app-platform/blob/main/.github/workflows/terraform-pipeline.yml), [`pipeline-roles.tf`](https://github.com/jasonroland-tech/aws-app-platform/blob/main/bootstrap/pipeline-roles.tf)) |
 
 ## Flow
 
@@ -35,6 +36,7 @@ merge to main ──▶ deploy (waits for approval in "dev")
 | Audit | AssumeRoleWithWebIdentity in CloudTrail names the repo | _pending_ |
 | Bad release | Circuit breaker rolls back, site stays up, job fails | _pending_ |
 | Wrong branch | Deploy from a feature branch is blocked | _pending_ |
+| Platform from the pipeline | Approved run builds the whole platform; PR plan shows 1 to change; nightly teardown destroys it | _pending_ |
 
 ## Engineering standards
 
